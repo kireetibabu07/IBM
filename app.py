@@ -6,7 +6,7 @@ import os
 
 st.set_page_config(layout="wide", page_title="AI Resume & Cover Letter Builder")
 
-st.title("🚀 AI Resume & Cover Letter Builder")
+st.title("AI Resume & Cover Letter Builder")
 st.write("Fill in your details, paste a job description, and get a tailored resume and cover letter in seconds!")
 
 
@@ -145,4 +145,5 @@ if st.session_state.cover_letter_text:
                        file_name=f"{name.replace(' ', '_')}_CoverLetter.txt", mime='text/plain')
 
 st.caption(
+
     "⚠️ All data is processed in real time and is not stored. Always review documents before submitting to employers.")
