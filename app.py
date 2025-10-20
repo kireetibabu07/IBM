@@ -125,20 +125,20 @@ with col2:
 
 st.header("5. Review and Download Your Documents")
 if st.session_state.resume_text or st.session_state.cover_letter_text:
-    if st.button("🔄 Reset All Generated Content"):
+    if st.button("Reset All Generated Content"):
         st.session_state.resume_text = ""
         st.session_state.cover_letter_text = ""
         st.rerun()
 
 if st.session_state.resume_text:
-    st.subheader("📄 Your AI-Tailored Resume")
+    st.subheader("Your AI-Tailored Resume")
     st.session_state.resume_text = st.text_area("Edit Resume (Markdown)", value=st.session_state.resume_text,
                                                 height=400, key="resume_edit")
     st.download_button(label="Download Resume as Markdown", data=st.session_state.resume_text,
                        file_name=f"{name.replace(' ', '_')}_Resume.md", mime='text/markdown')
 
 if st.session_state.cover_letter_text:
-    st.subheader("✉️ Your AI-Generated Cover Letter")
+    st.subheader("Your AI-Generated Cover Letter")
     st.session_state.cover_letter_text = st.text_area("Edit Cover Letter", value=st.session_state.cover_letter_text,
                                                       height=400, key="cover_letter_edit")
     st.download_button(label="Download Cover Letter as Text", data=st.session_state.cover_letter_text,
@@ -147,3 +147,4 @@ if st.session_state.cover_letter_text:
 st.caption(
 
     "⚠️ All data is processed in real time and is not stored. Always review documents before submitting to employers.")
+
