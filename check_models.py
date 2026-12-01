@@ -1,21 +1,24 @@
-# check_models.py
-import google.generativeai as genai
+"""List the Gemini models your API key can use for text generation.
 
-# --- IMPORTANT ---
-# Paste the same API key you are using in your app.py file
-GOOGLE_API_KEY = "AIzaSyDcMJ5Saa5_FMimluDMbDxfU1B8Ffs2-hc"
-# ---
+Usage:
+    export GOOGLE_API_KEY="your-key"      # PowerShell: $env:GOOGLE_API_KEY="your-key"
+    python check_models.py
+"""
+import os
+import sys
+
+from google import genai
+
+api_key = os.environ.get("GOOGLE_API_KEY")
+if not api_key:
+    sys.exit("GOOGLE_API_KEY is not set. Set it as an environment variable first (never hardcode it).")
 
 try:
-    genai.configure(api_key=GOOGLE_API_KEY)
-
+    client = genai.Client(api_key=api_key)
     print("--- Models available for your API key ---")
-    for m in genai.list_models():
-      if 'generateContent' in m.supported_generation_methods:
-        print(m.name)
+    for model in client.models.list():
+        if "generateContent" in (model.supported_actions or []):
+            print(model.name)
     print("-----------------------------------------")
-    print("\nPlease copy the full list above and paste it in the chat.")
-
 except Exception as e:
-    print(f"An error occurred: {e}")
-    print("Please double-check that you have pasted your API key correctly inside the quotation marks.")
+    sys.exit(f"An error occurred: {e}\nCheck that your API key is valid.")
